@@ -5,7 +5,8 @@ require Pod::Executable.execute_command('node', ['-p',
     {paths: [process.argv[1]]},
   )', __dir__]).strip
 
-platform :ios, min_ios_version_supported
+# react-native-wakeword's ONNX Runtime pod (DaVoiceOnnxRuntime 1.31.0) needs iOS 15.1 (React Native 0.75 alone allows 13.4).
+platform :ios, '15.1'
 prepare_react_native_project!
 
 def node_require(script)

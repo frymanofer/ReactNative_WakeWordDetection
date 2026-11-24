@@ -80,8 +80,8 @@ export const BUILTIN_LOCAL_LLM_MODELS: LocalLLMModelConfig[] = [
     // Command scope + undo (core 2026-11-14, dev g29zh; older cores ignore both): only straightforward car commands reach the model
     // (<= 10 words; up to 15 when clear; up to 22 for a clear car request such as a dual zone with a preamble); general requests go
     // to the remote assistant, garbled / vague ones are asked again, car functions without a tool are declined, background speech is
-    // ignored. "desfaz" / "undo" restores the car's previous state (src/car/undo.ts). Benchmarked by DaVoice
-    // on held-out car-command test sets.
+    // ignored. "desfaz" / "undo" restores the car's previous state (src/car/undo.ts). Benchmarked on a
+    // separate held-out test set.
     scope: { enabled: true, localMaxWords: 10, strictMaxWords: 15, hardMaxWords: 22 },
     undo: true,
     // Pre-warmed states made 2026-11-17 on the S20 by this app (g3c + h3d + cache order + agent_automotive pack, core g29zm). R2 upload
@@ -238,7 +238,7 @@ export const LOCAL_LLM_NO_REMOTE_MESSAGE: Record<string, string> = {
 };
 
 /** The car tools the agent gets: 'vw_demo' = the Volkswagen Brazil demo's 17 (climate, windows, navigation, media/radio, seats,
- * vehicle status: shorter prompt, faster, fewer confusions), 'all' = the whole catalog (30, the DaVoice car command list). */
+ * vehicle status: shorter prompt, faster, fewer confusions), 'all' = the whole catalog (30, Automotive_Voice_Commands.docx). */
 export const LOCAL_LLM_CAR_TOOLS: 'vw_demo' | 'all' = 'vw_demo';
 
 /** The on-device layer 2 model: plain Qwen3-0.6B (the agent model before fine-tuning), which still answers

@@ -22,7 +22,7 @@ function windowsText(s: CarState): string {
 
 /**
  * "Car" card for Local AI Chat (next to the calories): the latest action the
- * AI took in the simulated car (DaVoice Car tools, the DaVoice car command list)
+ * AI took in the simulated car (DaVoice Car tools, Automotive_Voice_Commands)
  * with the exact tool call, the two before it, and a one-line car state.
  */
 export default function CarCard() {

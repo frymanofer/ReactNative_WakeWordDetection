@@ -1,5 +1,5 @@
 {
- "comment": "DaVoice Car tools (from the DaVoice car command list). Same definitions as the benchmark and training: keep them identical. profiles.vw_demo = the Volkswagen Brazil demo's tools. 2026-11-09: + open_door / close_doors / lock_car / unlock_car (app-only door tools, NOT in the benchmark tool set; names, order and descriptions picked by testing ft7c_it750; open_door and unlock_car need authorization scope door_locks = the owner's voice when speaker verification is on).",
+ "comment": "DaVoice Car tools (from example/Automotive_Voice_Commands.docx). Same definitions as the benchmark and training (Davoice_LLM_Training/apps/automotive/app.json): keep them identical. profiles.vw_demo = the Volkswagen Brazil demo's tools. 2026-11-09: + open_door / close_doors / lock_car / unlock_car (app-only door tools, NOT in Davoice_LLM_Training/apps/automotive/app.json; names, order and descriptions picked by testing ft7c_it750; open_door and unlock_car need authorization scope door_locks = the owner's voice when speaker verification is on).",
  "profiles": {
   "vw_demo": [
    "navigate_to",

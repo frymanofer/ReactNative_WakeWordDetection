@@ -1,5 +1,6 @@
 PODS:
   - boost (1.84.0)
+  - DaVoiceOnnxRuntime (1.31.0)
   - DoubleConversion (1.1.6)
   - fast_float (8.0.0)
   - FBLazyVector (0.82.0)
@@ -8,16 +9,11 @@ PODS:
   - hermes-engine (0.82.0):
     - hermes-engine/Pre-built (= 0.82.0)
   - hermes-engine/Pre-built (0.82.0)
-  - KeyWordRNBridge (1.0.42):
-    - onnxruntime-objc (~> 1.20.0)
+  - KeyWordRNBridge (1.0.43):
+    - DaVoiceOnnxRuntime (= 1.31.0)
     - React-Core
-  - LLMRNBridge (1.0.17):
+  - LLMRNBridge (1.0.20):
     - React-Core
-  - onnxruntime-c (1.20.0)
-  - onnxruntime-objc (1.20.0):
-    - onnxruntime-objc/Core (= 1.20.0)
-  - onnxruntime-objc/Core (1.20.0):
-    - onnxruntime-c (= 1.20.0)
   - RCT-Folly (2024.11.18.00):
     - boost
     - DoubleConversion
@@ -2334,8 +2330,8 @@ PODS:
   - RNFS (2.20.0):
     - React-Core
   - SocketRocket (0.7.1)
-  - TTSRNBridge (1.0.458):
-    - onnxruntime-objc (~> 1.20.0)
+  - TTSRNBridge (1.0.460):
+    - DaVoiceOnnxRuntime (= 1.31.0)
     - React-Core
   - Yoga (0.0.0)
 
@@ -2422,8 +2418,7 @@ DEPENDENCIES:
 
 SPEC REPOS:
   trunk:
-    - onnxruntime-c
-    - onnxruntime-objc
+    - DaVoiceOnnxRuntime
     - SocketRocket
 
 EXTERNAL SOURCES:
@@ -2585,16 +2580,15 @@ EXTERNAL SOURCES:
 
 SPEC CHECKSUMS:
   boost: 7e761d76ca2ce687f7cc98e698152abd03a18f90
+  DaVoiceOnnxRuntime: cadb788cade92b31a7e00d5af693cd3f110e694a
   DoubleConversion: cb417026b2400c8f53ae97020b2be961b59470cb
   fast_float: b32c788ed9c6a8c584d114d0047beda9664e7cc6
   FBLazyVector: 41b4dd99afd0aad861444ee141abdedaa6c3d238
   fmt: a40bb5bd0294ea969aaaba240a927bd33d878cdd
   glog: 5683914934d5b6e4240e497e0f4a3b42d1854183
   hermes-engine: 8642d8f14a548ab718ec112e9bebdfdd154138b5
-  KeyWordRNBridge: 7c6c91776a20c4a453507e65f840f325cad4692e
-  LLMRNBridge: 3d200317beafa508bf971e390ebf5d52fe89f33a
-  onnxruntime-c: 07cfff40dda7e1c54a4350bb2ad226c63150fce3
-  onnxruntime-objc: b22c5d4517e9804e47c66f1f122ec4a6aa923f86
+  KeyWordRNBridge: d3edbeaecd64374836328dc8eebfeee676f9c737
+  LLMRNBridge: f1f45cefed2dc4d27bfe51dded6149b2c6ed489e
   RCT-Folly: 846fda9475e61ec7bcbf8a3fe81edfcaeb090669
   RCTDeprecation: 22bf66112da540a7d40e536366ddd8557934fca1
   RCTRequired: a0ed4dc41b35f79fbb6d8ba320e06882a8c792cf
@@ -2662,7 +2656,7 @@ SPEC CHECKSUMS:
   ReactCommon: 25c7f94aee74ddd93a8287756a8ac0830a309544
   RNFS: 89de7d7f4c0f6bafa05343c578f61118c8282ed8
   SocketRocket: d4aabe649be1e368d1318fdf28a022d714d65748
-  TTSRNBridge: e0c087c24a89e5ee9f6af96cbc61ad69493e063a
+  TTSRNBridge: 945ec8c5d9dc231fbea9997e90f0e67a55d893dc
   Yoga: edeb9900b9e5bb5b27b9a6a2d5914e4fe4033c1b
 
 PODFILE CHECKSUM: d20d5e17dabab995596d6f4a518ddd6f398ea184
