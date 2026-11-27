@@ -184,7 +184,7 @@ const FULL_AI_CHAT_STT_OPTIONS = {
 // library, so one license key validates for all of them (see the
 // local-llm-scaffold memory notes).
 const LOCAL_LLM_DEMO_LICENSE =
-  'MTc5NjA3NjAwMDAwMA==-FmI0i6C8wjKqQwmvi/PAmUy9ayviOGvWhGLFGHZrg9I=';
+  'DV2.eyJ2IjoyLCJraWQiOiJrMSIsImlkIjoiYzAzMmFmOTVhYjQ1IiwiY3VzdCI6IkRhVm9pY2UgZGVtbyBhcHAgUmVhY3ROYXRpdmVfV2FrZVdvcmREZXRlY3Rpb24vZXhhbXBsZV92MnZfbG9jYWxfYWdlbnQgKGV4YWN0IGFwcCBpZHMgb25seSkiLCJpYXQiOjE3OTU3MTEwNzU3NDEsImV4cCI6MTgzMDI5NzYwMDAwMCwicHJvZCI6WyIqIl0sInBsYXQiOlsiYW5kcm9pZCIsImlvcyJdLCJhcHBzIjp7ImFuZHJvaWQiOlsiaW8uZGF2b2ljZS53YWtld29yZC52MnYiXSwiaW9zIjpbImlvLmRhdm9pY2Uud2FrZXdvcmQudjJ2IiwiaW8uZGF2b2ljZS53YWtld29yZC52MnYucmVsZWFzZSJdfSwibW9kZWxzIjpbInR0cy8qIiwid3cvKiJdfQ.jreypFkl0hRsbRDTeH7GaBapehh9jz4DsKHiBFFou77tv59lpCf9UPh8xfEYK6lggjqExcSrnPKtDEtbOfqq-w';
 let calledOnce = false;
 
 function App(): React.JSX.Element {
@@ -2090,9 +2090,9 @@ function App(): React.JSX.Element {
           listenerRef,
           myInstanceRef,
           keywordLicense:
-            'MTc5NjA3NjAwMDAwMA==-FmI0i6C8wjKqQwmvi/PAmUy9ayviOGvWhGLFGHZrg9I=',
+            'DV2.eyJ2IjoyLCJraWQiOiJrMSIsImlkIjoiYzAzMmFmOTVhYjQ1IiwiY3VzdCI6IkRhVm9pY2UgZGVtbyBhcHAgUmVhY3ROYXRpdmVfV2FrZVdvcmREZXRlY3Rpb24vZXhhbXBsZV92MnZfbG9jYWxfYWdlbnQgKGV4YWN0IGFwcCBpZHMgb25seSkiLCJpYXQiOjE3OTU3MTEwNzU3NDEsImV4cCI6MTgzMDI5NzYwMDAwMCwicHJvZCI6WyIqIl0sInBsYXQiOlsiYW5kcm9pZCIsImlvcyJdLCJhcHBzIjp7ImFuZHJvaWQiOlsiaW8uZGF2b2ljZS53YWtld29yZC52MnYiXSwiaW9zIjpbImlvLmRhdm9pY2Uud2FrZXdvcmQudjJ2IiwiaW8uZGF2b2ljZS53YWtld29yZC52MnYucmVsZWFzZSJdfSwibW9kZWxzIjpbInR0cy8qIiwid3cvKiJdfQ.jreypFkl0hRsbRDTeH7GaBapehh9jz4DsKHiBFFou77tv59lpCf9UPh8xfEYK6lggjqExcSrnPKtDEtbOfqq-w',
           speechLicense:
-            'MTc5NjA3NjAwMDAwMA==-FmI0i6C8wjKqQwmvi/PAmUy9ayviOGvWhGLFGHZrg9I=',
+            'DV2.eyJ2IjoyLCJraWQiOiJrMSIsImlkIjoiYzAzMmFmOTVhYjQ1IiwiY3VzdCI6IkRhVm9pY2UgZGVtbyBhcHAgUmVhY3ROYXRpdmVfV2FrZVdvcmREZXRlY3Rpb24vZXhhbXBsZV92MnZfbG9jYWxfYWdlbnQgKGV4YWN0IGFwcCBpZHMgb25seSkiLCJpYXQiOjE3OTU3MTEwNzU3NDEsImV4cCI6MTgzMDI5NzYwMDAwMCwicHJvZCI6WyIqIl0sInBsYXQiOlsiYW5kcm9pZCIsImlvcyJdLCJhcHBzIjp7ImFuZHJvaWQiOlsiaW8uZGF2b2ljZS53YWtld29yZC52MnYiXSwiaW9zIjpbImlvLmRhdm9pY2Uud2FrZXdvcmQudjJ2IiwiaW8uZGF2b2ljZS53YWtld29yZC52MnYucmVsZWFzZSJdfSwibW9kZWxzIjpbInR0cy8qIiwid3cvKiJdfQ.jreypFkl0hRsbRDTeH7GaBapehh9jz4DsKHiBFFou77tv59lpCf9UPh8xfEYK6lggjqExcSrnPKtDEtbOfqq-w',
           Speech,
           svChoice,
           enrollmentJsonPath: enrollmentJsonPathRef.current,

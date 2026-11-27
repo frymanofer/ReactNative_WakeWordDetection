@@ -160,7 +160,7 @@ function App(): React.JSX.Element {
         // Wait for audio permission to be granted
         await AudioPermissionComponent();
         await setKeywordDetectionLicense(
-          "MTczNDIxMzYwMDAwMA==-tNV5HJ3NTRQCs5IpOe0imza+2PgPCJLRdzBJmMoJvok=");
+          "DV2.eyJ2IjoyLCJraWQiOiJrMSIsImlkIjoiZmQzMGNiODZkNjVmIiwiY3VzdCI6IkRhVm9pY2UgZGVtbyBhcHAgUmVhY3ROYXRpdmVfV2FrZVdvcmREZXRlY3Rpb24vZXhhbXBsZV9ucG0gKGV4YWN0IGFwcCBpZHMgb25seSkiLCJpYXQiOjE3OTU3MTEwNzU3OTYsImV4cCI6MTgzMDI5NzYwMDAwMCwicHJvZCI6WyIqIl0sInBsYXQiOlsiYW5kcm9pZCIsImlvcyJdLCJhcHBzIjp7ImFuZHJvaWQiOlsiaW8uZGF2b2ljZS53YWtld29yZC5ucG0iXSwiaW9zIjpbImlvLmRhdm9pY2Uud2FrZXdvcmQubnBtIl19LCJtb2RlbHMiOlsidHRzLyoiLCJ3dy8qIl19.2qwQKbd_qcEjiUIcN6rBgGgGQS2kRZ-5s2U9JK4aF2yZVmYzlRBkqKtSFM1-GyCvn9aKoOGp088No2AfWS2ajQ");
           
         await loadModel(instanceConfigs, keywordCallback);
       } catch (error) {

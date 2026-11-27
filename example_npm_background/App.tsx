@@ -256,7 +256,7 @@ function App(): React.JSX.Element {
         eventListener = await set_callback(myInstance, keywordCallback);
         // Set the License
         const isLicensed = await myInstance.setKeywordDetectionLicense(
-          "MTc0NzI1NjQwMDAwMA==-+8iM4SOprtUFdw7//VJCKj23UUr98HLUdvYDixtvRDo=");
+          "DV2.eyJ2IjoyLCJraWQiOiJrMSIsImlkIjoiZDQwMmI3NDk0ODcwIiwiY3VzdCI6IkRhVm9pY2UgZGVtbyBhcHAgUmVhY3ROYXRpdmVfV2FrZVdvcmREZXRlY3Rpb24vZXhhbXBsZV9ucG1fYmFja2dyb3VuZCAoZXhhY3QgYXBwIGlkcyBvbmx5KSIsImlhdCI6MTc5NTcxMTA3NTg1MiwiZXhwIjoxODMwMjk3NjAwMDAwLCJwcm9kIjpbIioiXSwicGxhdCI6WyJhbmRyb2lkIiwiaW9zIl0sImFwcHMiOnsiYW5kcm9pZCI6WyJpby5kYXZvaWNlLndha2V3b3JkLm5wbWJhY2tncm91bmQiXSwiaW9zIjpbImlvLmRhdm9pY2Uud2FrZXdvcmQubnBtYmFja2dyb3VuZCJdfSwibW9kZWxzIjpbInR0cy8qIiwid3cvKiJdfQ.zgGjwFhqru00rVLom1tGYd4q7VhrHDjx6dFSZMCBS7rcfm3W9b0kv3uN6agS_5zgkthtFW2ewxadBYXfbfcagA");
         await myInstance.startKeywordDetection(instanceConfigs[0].threshold);
         if (!isLicensed) {
           console.error("No License!!! - setKeywordDetectionLicense returned", isLicensed);

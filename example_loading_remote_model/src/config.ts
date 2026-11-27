@@ -2,9 +2,9 @@ import { Platform } from 'react-native';
 
 /**
  * DaVoice license for this example (wake word + speaker verification).
- * This demo license expires on 2026-12-01. For your own app, or a newer demo license, contact info@davoice.io.
+ * This demo license expires on 2026-12-31 at 22:00 UTC. For your own app, or a newer demo license, contact info@davoice.io.
  */
-export const DAVOICE_LICENSE = 'MTc5NjA3NjAwMDAwMA==-FmI0i6C8wjKqQwmvi/PAmUy9ayviOGvWhGLFGHZrg9I=';
+export const DAVOICE_LICENSE = 'DV2.eyJ2IjoyLCJraWQiOiJrMSIsImlkIjoiYmIwYzM5MGQ5NjQyIiwiY3VzdCI6IkRhVm9pY2UgZGVtbyBhcHAgUmVhY3ROYXRpdmVfV2FrZVdvcmREZXRlY3Rpb24vZXhhbXBsZV9sb2FkaW5nX3JlbW90ZV9tb2RlbCAoZXhhY3QgYXBwIGlkcyBvbmx5KSIsImlhdCI6MTc5NTcxMTA3NTY3MSwiZXhwIjoxODMwMjk3NjAwMDAwLCJwcm9kIjpbIioiXSwicGxhdCI6WyJhbmRyb2lkIiwiaW9zIl0sImFwcHMiOnsiYW5kcm9pZCI6WyJpby5kYXZvaWNlLndha2V3b3JkLnJlbW90ZW1vZGVsIl0sImlvcyI6WyJpby5kYXZvaWNlLndha2V3b3JkLnJlbW90ZW1vZGVsIiwiaW8uZGF2b2ljZS53YWtld29yZC5yZW1vdGVtb2RlbC5yZWxlYXNlIl19LCJtb2RlbHMiOlsidHRzLyoiLCJ3dy8qIl19.e6ZPPhiql2XJRupxpz9OietG1wBi2vsB6W7xkOa9m_FGdqbCC_v8QxLQ33kXWdfCkFfUbPHi2rUmNByG4GFrDQ';
 
 /** The wake word model bundled with the app (android/app/src/main/assets and the iOS app bundle). */
 export const WAKEWORD_MODEL = 'hey_coach_model_28_22012026b.dm';

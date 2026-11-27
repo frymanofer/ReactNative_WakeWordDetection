@@ -79,7 +79,7 @@ android {
 
     namespace "com.exampleapp"
     defaultConfig {
-        applicationId "com.exampleapp"
+        applicationId "io.davoice.wakeword.npmbackground"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
