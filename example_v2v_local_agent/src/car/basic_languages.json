@@ -173,6 +173,7 @@
       },
       "messages": {
         "whichSeat": "Welcher Sitz: Ihrer, der des Beifahrers oder beide?",
+        "whichLevel": "Welche Stufe möchten Sie: niedrig, mittel oder hoch?",
         "didNotCatch": "Entschuldigung, das habe ich nicht verstanden. Können Sie das wiederholen?",
         "notInDemo": "Das ist in dieser Demo nicht verfügbar. Wenn Sie es nutzen möchten, wenden Sie sich an info@davoice.io.",
         "noRemote": "Dafür brauche ich ein Remote-Modell. Bitte richten Sie in der App ein Remote-Modell ein.",
@@ -579,6 +580,7 @@
       },
       "messages": {
         "whichSeat": "¿Qué asiento: el tuyo, el del pasajero o los dos?",
+        "whichLevel": "¿Qué nivel quieres: bajo, medio o alto?",
         "didNotCatch": "Perdona, no te he entendido. ¿Puedes repetirlo?",
         "notInDemo": "Esto no está disponible en esta demo. Para tenerlo, contacta con info@davoice.io.",
         "noRemote": "Necesito enviar esto a un modelo remoto. Para que funcione, configura un modelo remoto en la app.",
@@ -977,6 +979,7 @@
       },
       "messages": {
         "whichSeat": "Quale sedile: il tuo, quello del passeggero o tutti e due?",
+        "whichLevel": "Quale livello vuoi: basso, medio o alto?",
         "didNotCatch": "Scusa, non ho capito. Puoi ripetere?",
         "notInDemo": "Questo non è disponibile in questa demo. Per averlo, contatta info@davoice.io.",
         "noRemote": "Devo inviarlo a un modello remoto. Per farlo funzionare, configura un modello remoto nell'app.",
@@ -1375,6 +1378,7 @@
       },
       "messages": {
         "whichSeat": "Quel siège : le vôtre, celui du passager ou les deux ?",
+        "whichLevel": "Quel niveau voulez-vous : bas, moyen ou élevé ?",
         "didNotCatch": "Désolé, je n'ai pas compris. Pouvez-vous répéter ?",
         "notInDemo": "Ce n'est pas disponible dans cette démo. Pour l'obtenir, contactez info@davoice.io.",
         "noRemote": "Je dois envoyer ceci à un modèle distant. Pour que ça marche, configurez un modèle distant dans l'application.",
@@ -1772,6 +1776,7 @@
       },
       "messages": {
         "whichSeat": "Welke stoel: die van jou, die van de passagier of allebei?",
+        "whichLevel": "Welk niveau wil je: laag, middel of hoog?",
         "didNotCatch": "Sorry, dat verstond ik niet. Kun je het herhalen?",
         "notInDemo": "Dit is niet beschikbaar in deze demo. Neem contact op met info@davoice.io om het te krijgen.",
         "noRemote": "Ik moet dit naar een extern model sturen. Stel in de app een extern model in om dit te laten werken.",
@@ -2168,6 +2173,7 @@
       },
       "messages": {
         "whichSeat": "Ποιο κάθισμα: το δικό σου, του συνοδηγού ή και τα δύο;",
+        "whichLevel": "Ποιο επίπεδο θέλεις: χαμηλό, μεσαίο ή υψηλό;",
         "didNotCatch": "Συγγνώμη, δεν κατάλαβα. Μπορείς να το επαναλάβεις;",
         "notInDemo": "Αυτό δεν είναι διαθέσιμο σε αυτή την επίδειξη. Για να το αποκτήσετε, επικοινωνήστε με το info@davoice.io.",
         "noRemote": "Πρέπει να το στείλω σε ένα απομακρυσμένο μοντέλο. Για να λειτουργήσει, ρυθμίστε ένα απομακρυσμένο μοντέλο στην εφαρμογή.",
@@ -2561,6 +2567,7 @@
       },
       "messages": {
         "whichSeat": "Vilken stol: din, passagerarens eller båda?",
+        "whichLevel": "Vilken nivå vill du ha: låg, medel eller hög?",
         "didNotCatch": "Förlåt, det uppfattade jag inte. Kan du säga det igen?",
         "notInDemo": "Det är inte tillgängligt i den här demon. Kontakta info@davoice.io för att få det.",
         "noRemote": "Jag behöver skicka det här till en fjärrmodell. Ställ in en fjärrmodell i appen så att det fungerar.",
@@ -2951,6 +2958,7 @@
       },
       "messages": {
         "whichSeat": "Hvilket sæde: dit, passagerens eller begge?",
+        "whichLevel": "Hvilket niveau vil du have: lavt, middel eller højt?",
         "didNotCatch": "Undskyld, det fangede jeg ikke. Kan du sige det igen?",
         "notInDemo": "Det er ikke tilgængeligt i denne demo. Kontakt info@davoice.io for at få det.",
         "noRemote": "Jeg skal sende det her til en ekstern model. Konfigurer en ekstern model i appen, så det virker.",
@@ -3346,6 +3354,7 @@
       },
       "messages": {
         "whichSeat": "Que banco: o seu, o do passageiro ou os dois?",
+        "whichLevel": "Que nível prefere: baixo, médio ou alto?",
         "didNotCatch": "Desculpe, não percebi. Pode repetir?",
         "notInDemo": "Isto não está disponível nesta demonstração. Para o disponibilizar, contacte info@davoice.io",
         "noRemote": "Preciso de enviar isto para um modelo remoto. Para isto funcionar, configure um modelo remoto na aplicação.",

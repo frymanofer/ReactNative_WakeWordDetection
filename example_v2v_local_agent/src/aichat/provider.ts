@@ -108,7 +108,9 @@ function safetySettings(language: string): Record<string, unknown> {
   return {
     neverAct: true,
     seatAsk: true,
+    levelAsk: true,   // 2026-11-28 (I160): a level named but none said -> asks
     messages: {
+      whichLevel: basicMessage(language, 'whichLevel') ?? (pt ? 'Em qual nível você quer: baixo, médio ou alto?' : 'What level would you like: low, medium or high?'),
       whichSeat: basicMessage(language, 'whichSeat') ?? (pt ? 'Qual banco: o seu, o do carona ou os dois?' : "Which seat: yours, the passenger's, or both?"),
       unsupported: LOCAL_LLM_NOT_IN_DEMO_MESSAGE[language] ?? basicMessage(language, 'notInDemo') ?? LOCAL_LLM_NOT_IN_DEMO_MESSAGE.en,
     },
