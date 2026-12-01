@@ -84,6 +84,12 @@ export interface LocalLLMModelConfig {
   /** The car tools' descriptions this model sees (src/car/carTools.ts): 'v1' (default) = the wording ft7c was trained on,
    * 'h2' = the same tools without example values. A model must get the wording it was trained / benchmarked with. */
   toolWording?: 'v1' | 'h2' | 'h3' | 'h3d';
+  /** Car tools this model sees on top of the vw_demo profile, in the catalog's order (2026-11-30: g12w was trained with the 24-tool list
+   * = vw_demo + set_trunk + set_steering_wheel_heater). Unset = the profile only (g3c's 22). */
+  carToolsExtra?: string[];
+  /** Agent configure "featuresTool" (core round 23): the model gets describe_features and answers "what can you do?" itself. Only for a
+   * model trained with it (g12w); it changes the prompt. Sent every time (shared agent). */
+  featuresTool?: boolean;
   /** The core's call guards (agent configure "guards": polarity, direction, absRel, zone, capability, numberGround, opposite):
    * 'off' (default), 'shadow' = recorded in the chat log only (the call runs as the model made it), 'correct' = a wrong call is
    * fixed when the fix is unambiguous, otherwise blocked. Every guard decision is a "guard ..." line in the chat log. */
@@ -102,6 +108,10 @@ export interface LocalLLMModelConfig {
   /** Agent configure "historyTurns" (core 2026-11-13): keep only the last N user turns in the prompt; with the engine's KV shift, dropping
    * the oldest costs no reprocessing, so long conversations stay as fast as short ones. 0 / unset = all that fit. */
   historyTurns?: number;
+  /** Agent configure "replyReserve" (core r23c, 2026-11-30): tokens kept free for the reply when the history is fitted into the context.
+   * Unset = the core's 1536. With 1536, g12w in pt-BR had only 4608 of 6144 tokens for the prompt and the history was cut to 2 turns.
+   * Older cores ignore the key. */
+  replyReserve?: number;
   /** Agent configure "compactToolResults" (core 2026-11-13): a tool that answered with its own sentence shows {"ok":true} in the prompt
    * (what the DaVoice models were trained on; fewer tokens per turn). Default false. */
   compactToolResults?: boolean;
@@ -109,7 +119,7 @@ export interface LocalLLMModelConfig {
    * before the model: a straightforward car command stays local; a general request goes to the remote assistant; an incomplete /
    * vague / garbled one is asked again; a car function without a tool here is declined; speech not meant for the assistant is
    * ignored. Unset / enabled false = off (everything goes to the model, as before). Older cores ignore the key. */
-  scope?: { enabled: boolean; localMaxWords?: number; strictMaxWords?: number; hardMaxWords?: number; longCarRequest?: 'clarify' | 'remote';
+  scope?: { enabled: boolean; localMaxWords?: number; strictMaxWords?: number; hardMaxWords?: number; domainWords?: string[]; longCarRequest?: 'clarify' | 'remote';
             background?: 'ignore' | 'clarify'; other?: 'remote' | 'local' };
   /** Agent configure "undo" (core 2026-11-14, dev): "desfaz" / "undo that" puts the car back as it was before the last request (the car
    * tools return how; src/car/undo.ts). Default false. Older cores ignore the key. */

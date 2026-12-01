@@ -861,7 +861,7 @@
         "^\\W*(?:(?:hey|ok|so)\\W+)?(?:can\\s+you\\s+)?(?:tell\\s+me\\W*)?\\W*(?:which|what)\\s+(?:car\\s+)?(?:operations|cooperations|corporations|options|commands)\\s+(?:do\\s+)?(?:i|we)\\s+(?:have|get)\\W*$"
       ],
       "replies": [
-        "In the car I can: navigate to a place, find a stop on the route, tell you the arrival time, and avoid tolls or traffic. Set the temperature, the fan, where the air blows and the defrost, or you can just tell me you're hot or cold. Open or close the windows and the sunroof. Open, close, lock or unlock the doors. Heat or cool your seat. Play music, tune the radio, switch the audio source and change the volume. And tell you the range, fuel, battery, tire pressure or warning lights."
+        "I can do the following car operations: navigate to a place, find a stop on the route, tell you the arrival time, and avoid tolls or traffic. Set the temperature, the fan, where the air blows and the defrost, or you can just tell me you're hot or cold. Open or close the windows and the sunroof. Open, close, lock or unlock the doors. Heat or cool your seat. Play music, tune the radio, switch the audio source and change the volume. And tell you the range, fuel, battery, tire pressure or warning lights."
       ]
     },
     {
@@ -884,7 +884,7 @@
         "(?:^|[.!?;]\\s+)\\W*(?:(?:hey|hi|hello|ok|okay|so|well|and|but|alright|all\\s+right|now|then|um|uh|please)\\W+(?:davoice\\W+|the\\s+voice\\W+)?)*(?:do\\s+you\\s+have|is\\s+there|have\\s+you\\s+got)\\s+(?:a\\s+)?(?:list|menu|overview)\\s+of\\s+(?:(?:your|the|all\\s+(?:the\\s+)?)\\s+)?(?:commands|features|options|things\\s+you\\s+can\\s+do|what\\s+you\\s+can\\s+do)(?:[\\s,]+(?:for\\s+(?:me|us)|here|now|today|exactly|really|actually|then|again|please|overall|in\\s+general|(?:in|with|using|through|on|from|via)\\s+(?:this|the|your)\\s+(?:app|application|assistant|demo|program)|(?:with|using|through)\\s+(?:you|it)|for\\s+(?:the\\s+)?(?:driver|drivers)|while\\s+(?:i(?:'m|’m)?\\s+)?driving|in\\s+(?:this|the|my)\\s+car|right\\s+now|so\\s+far|at\\s+all|altogether|in\\s+total|in\\s+detail|one\\s+by\\s+one|for\\s+real))*\\W*$"
       ],
       "replies": [
-        "In the car I can: navigate to a place, find a stop on the route, tell you the arrival time, and avoid tolls or traffic. Set the temperature, the fan, where the air blows and the defrost, or you can just tell me you're hot or cold. Open or close the windows and the sunroof. Open, close, lock or unlock the doors. Heat or cool your seat. Play music, tune the radio, switch the audio source and change the volume. And tell you the range, fuel, battery, tire pressure or warning lights."
+        "I can do the following car operations: navigate to a place, find a stop on the route, tell you the arrival time, and avoid tolls or traffic. Set the temperature, the fan, where the air blows and the defrost, or you can just tell me you're hot or cold. Open or close the windows and the sunroof. Open, close, lock or unlock the doors. Heat or cool your seat. Play music, tune the radio, switch the audio source and change the volume. And tell you the range, fuel, battery, tire pressure or warning lights."
       ]
     },
     {

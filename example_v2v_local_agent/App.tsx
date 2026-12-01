@@ -2383,7 +2383,7 @@ function App(): React.JSX.Element {
         const selected = await getSelectedModel();
         if (isLatest()) setLocalModelName(selected.displayName);
         const wording = selected.toolWording ?? 'v1';
-        const demoTools = currentLocalDemo() === 'car' ? carTools(LOCAL_LLM_CAR_TOOLS, wording) : [];
+        const demoTools = currentLocalDemo() === 'car' ? carTools(LOCAL_LLM_CAR_TOOLS, wording, selected.carToolsExtra ?? []) : [];
         await getLocalLLMProvider().setExternalTools([...demoTools, ...mcpTools], undefined, (tool) => !CAR_TOOL_NAMES.has(tool.name));
         return getLocalLLMProvider().warmUp(
           history,

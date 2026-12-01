@@ -5,6 +5,8 @@ import type { LocalDemo } from './demo';
 import { DEFAULT_CONFIDENCE, parseConfidenceSettings, type ConfidenceSettings } from './confidence';
 import {
   BUILTIN_LOCAL_LLM_MODELS,
+  LOCAL_LLM_DAVOICE_AUTOMOTIVE_G3C,
+  LOCAL_LLM_DAVOICE_AUTOMOTIVE_G12W,
   LOCAL_LLM_DEFAULT_MODEL,
   LOCAL_LLM_DEMO_DEFAULT_MODEL,
   LOCAL_LLM_EARLIER_DEFAULT_MODEL,
@@ -27,6 +29,9 @@ interface RegistryFile {
   selectedByDemo?: Partial<Record<LocalDemo, ModelId>>;
   /** The car demo's Local confidence (src/local_llm/confidence.ts). 2026-11-17 files hold a number (0 = off); read with parseConfidenceSettings. */
   localConfidence?: ConfidenceSettings;
+  /** 2026-12-01: the car demo's default became g12w; an earlier car pick of g3c was switched to it once. Set after that switch, so a later
+   * pick of g3c is kept. */
+  carG12wSwitched?: boolean;
 }
 
 function registryDir(): string {
@@ -42,19 +47,24 @@ let writeChain: Promise<void> = Promise.resolve();
 
 async function readRegistry(): Promise<RegistryFile> {
   if (cached) return cached;
-  let file: RegistryFile = { selectedModelId: LOCAL_LLM_DEFAULT_MODEL, customModels: [], defaultModelId: LOCAL_LLM_DEFAULT_MODEL };
+  let file: RegistryFile = { selectedModelId: LOCAL_LLM_DEFAULT_MODEL, customModels: [], defaultModelId: LOCAL_LLM_DEFAULT_MODEL, carG12wSwitched: true };
   let newDefault = false;
+  let carSwitch = false;
   try {
     if (await RNFS.exists(registryPath())) {
       const parsed = JSON.parse(await RNFS.readFile(registryPath(), 'utf8')) as Partial<RegistryFile>;
       newDefault = (parsed.defaultModelId ?? LOCAL_LLM_EARLIER_DEFAULT_MODEL) !== LOCAL_LLM_DEFAULT_MODEL;
+      // the car demo's new default (g12w) replaces an earlier car pick of g3c once
+      carSwitch = parsed.carG12wSwitched !== true;
+      const byDemo = parsed.selectedByDemo ?? {};
       file = {
         selectedModelId: newDefault ? LOCAL_LLM_DEFAULT_MODEL : (parsed.selectedModelId ?? LOCAL_LLM_DEFAULT_MODEL),
         customModels: Array.isArray(parsed.customModels) ? parsed.customModels : [],
         defaultModelId: LOCAL_LLM_DEFAULT_MODEL,
         demo: parsed.demo === 'calories' || parsed.demo === 'car' ? parsed.demo : 'car',
-        selectedByDemo: parsed.selectedByDemo ?? {},
+        selectedByDemo: carSwitch && byDemo.car === LOCAL_LLM_DAVOICE_AUTOMOTIVE_G3C ? { ...byDemo, car: LOCAL_LLM_DAVOICE_AUTOMOTIVE_G12W } : byDemo,
         localConfidence: parseConfidenceSettings(parsed.localConfidence),
+        carG12wSwitched: true,
       };
     }
   } catch (error) {
@@ -63,8 +73,8 @@ async function readRegistry(): Promise<RegistryFile> {
   }
   cached = file;
   setCurrentLocalDemo(file.demo ?? 'car');
-  if (newDefault) {
-    console.log(`[LocalLLM] new default model ${LOCAL_LLM_DEFAULT_MODEL} selected`);
+  if (newDefault || carSwitch) {
+    if (newDefault) console.log(`[LocalLLM] new default model ${LOCAL_LLM_DEFAULT_MODEL} selected`);
     await writeRegistry((r) => r);
   }
   return file;

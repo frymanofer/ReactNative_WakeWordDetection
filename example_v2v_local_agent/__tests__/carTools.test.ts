@@ -191,3 +191,30 @@ test('airflow sentences use the article in pt-BR ("para os pés"; 2026-11-12 S20
   expect(say('set_airflow', { mode: 'face_and_feet' })).toBe('O ar agora vai para o rosto e os pés.');
   expect(say('set_airflow', { mode: 'windshield' })).toBe('O ar agora vai para o para-brisa.');
 });
+
+// 2026-11-30: the g12w tool list = vw_demo + set_trunk + set_steering_wheel_heater in the catalog's order (the order it was trained with); g3c keeps its 22.
+describe('g12w tool list (carToolsExtra)', () => {
+  const G12W = ['navigate_to', 'find_along_route', 'get_trip_eta', 'set_route_avoid', 'set_temperature', 'set_dual_zone_temperature',
+    'comfort_feeling', 'set_fan_speed', 'set_airflow', 'set_defrost', 'set_window', 'open_door', 'close_doors', 'lock_car', 'unlock_car',
+    'set_sunroof', 'set_trunk', 'set_seat_climate', 'set_steering_wheel_heater', 'play_media', 'tune_radio', 'set_audio_source', 'set_volume',
+    'get_vehicle_status'];
+  test('24 tools in the trained order; the default list is unchanged (22, no trunk / wheel heater)', () => {
+    expect(carTools('vw_demo', 'h3d', ['set_trunk', 'set_steering_wheel_heater']).map((t: any) => t.name)).toEqual(G12W);
+    const g3c = carTools('vw_demo', 'h3d').map((t: any) => t.name);
+    expect(g3c).toEqual(G12W.filter((n) => n !== 'set_trunk' && n !== 'set_steering_wheel_heater'));
+  });
+  const run24 = (name: string, args: Record<string, unknown>) =>
+    ((carTools('vw_demo', 'h3d', ['set_trunk', 'set_steering_wheel_heater']).find((t: any) => t.name === name) as any).handler(args) as { say: string });
+  test('trunk + steering wheel heater say what they did (en, pt-BR)', () => {
+    expect(run24('set_trunk', { which: 'trunk', action: 'open' }).say).toBe('I opened the trunk.');
+    expect(getCarState().trunk).toBe('open');
+    expect(run24('set_trunk', { which: 'frunk', action: 'close' }).say).toBe('I closed the front trunk.');
+    expect(run24('set_steering_wheel_heater', { on: true }).say).toBe('I turned on the steering wheel heater.');
+    expect(getCarState().wheelHeater).toBe(true);
+    mockLang = 'pt-BR';
+    expect(run24('set_trunk', { which: 'trunk', action: 'close' }).say).toBe('Fechei o porta-malas do carro para você.');
+    expect(run24('set_trunk', { which: 'frunk', action: 'open' }).say).toBe('Deixei o porta-malas dianteiro aberto para você.');
+    expect(run24('set_steering_wheel_heater', { on: false }).say).toBe('Desliguei o aquecimento do volante para você.');
+    expect(getCarState().wheelHeater).toBe(false);
+  });
+});

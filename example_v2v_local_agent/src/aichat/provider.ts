@@ -196,6 +196,8 @@ export class LocalLLMProvider implements LLMProvider {
         // web_search + get_time for a model trained to call them (as in the benchmark).
         webSearchTool: model.modelTools === true,
         timeTool: model.modelTools === true,
+        // describe_features (core round 23) only for a model trained with it; sent every time (shared agent). Older cores ignore the key.
+        ...({ featuresTool: model.featuresTool === true } as Record<string, unknown>),
         // Saved facts: the pack's 'small' profile; without the per-request facts for models that opt out
         // (relevantMemory: false). Sent every time: the agent is shared, the previous model's setting must not stick.
         memory: { profile: 'small', ...(model.relevantMemory === false ? { relevantMax: 0 } : {}) },
@@ -212,6 +214,8 @@ export class LocalLLMProvider implements LLMProvider {
         ...({ maxOperations: model.maxOperations ?? 1 } as Record<string, unknown>),
         // History window + compact tool results (core 2026-11-13, latency; older cores ignore them). Sent every time (shared agent).
         ...({ historyTurns: model.historyTurns ?? 0, compactToolResults: model.compactToolResults === true } as Record<string, unknown>),
+        // Reply reserve (core r23c): sent every time (shared agent), the core's default 1536 unless the model sets its own.
+        ...({ replyReserve: model.replyReserve ?? 1536 } as Record<string, unknown>),
         guidedToolCalls: model.guidedToolCalls === true,
         // Command scope + undo (core 2026-11-14; older cores ignore them). Sent every time (shared agent): off unless the model sets them.
         ...({ scope: model.scope ?? { enabled: false }, undo: model.undo === true } as Record<string, unknown>),
