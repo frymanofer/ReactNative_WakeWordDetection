@@ -17,6 +17,17 @@ export function isNoiseFragment(text: string): boolean {
   return words.length === 2 && words[0] === words[1];
 }
 
+/** Speech recognition hears "Set the temperature to 23 degrees" as "Said the temperature to 23 degrees" (2026-12-01, S20), and "said" marks
+ * reported speech, so the agent ignored it as background talk. A sentence that STARTS with "said" has no speaker ("he said the..." does)
+ * and is not reported speech: it is read as "Set". English only; a "said" after a subject is left alone. */
+export function fixMisheardCommand(text: string, language: string): string {
+  if (!language.toLowerCase().startsWith('en')) return text;
+  return text.replace(
+    /(^|[.!?]\s+)said(?=\s+(the|my|it|its|both|all|a|an|fan|temperature|volume|heat|heater|seat|seats|ac|air)\b)/gi,
+    (_m: string, start: string) => `${start}Set`,
+  );
+}
+
 /** A very short request (two words or fewer, no number): too little to be a real "can't do that". */
 export function isTooShortForDecline(text: string): boolean {
   const words = text.toLowerCase().replace(/[^\p{L}\p{N}\s']/gu, ' ').split(/\s+/).filter(Boolean);

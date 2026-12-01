@@ -99,7 +99,7 @@ import { getLocalConfidence, getLocalDemo, getSelectedModel, listModels, setLoca
 import { currentLocalDemo } from './src/local_llm/demo';
 import type { LocalDemo } from './src/local_llm/demo';
 import { resetLocalAgent } from './src/agent/LocalAgent';
-import { DID_NOT_CATCH, isBareDone, isNoiseFragment } from './src/aichat/fragments';
+import { DID_NOT_CATCH, fixMisheardCommand, isBareDone, isNoiseFragment } from './src/aichat/fragments';
 import { setAIChatSentenceRewriter } from './src/aichat';
 import { deleteUnusedModelFiles } from './src/local_llm/ModelManager';
 import { LOCAL_LLM_CAR_TOOLS, LOCAL_LLM_LAYER2, LOCAL_LLM_LAYER2_MODEL } from './src/local_llm/constants';
@@ -603,7 +603,7 @@ function App(): React.JSX.Element {
     );
   }
   const conversation = conversationRef.current;
-  // DEV ONLY (2026-11-12, S20 tests without someone saying the wake word): the wake-word callback, run by a __DEV__ button.
+  // The wake-word callback, run by the home screen's "Start without the wake word" (2026-12-01: also in release builds).
   const devWakeWordRef = useRef<(() => Promise<void>) | null>(null);   // DEV in-app script (runDevInAppScript)
   const getLocalLLMProvider = (): LocalLLMProvider => {
     if (!localLLMProviderRef.current) {
@@ -1438,7 +1438,8 @@ function App(): React.JSX.Element {
     const sanitizedInput = dropWake ? dropWakePhrase(rawText, wakePrefix) : rawText;
     if (dropWake && !sanitizedInput) return; // only the wake phrase so far: the next words complete the request
     pendingWakeWordPrefixRef.current = null;
-    const userText = sanitizedInput.trim();
+    // "Said the temperature to 23" (speech recognition's "Set"): read as the command it is (src/aichat/fragments.ts)
+    const userText = fixMisheardCommand(sanitizedInput.trim(), appLanguageRef.current ?? 'en');
     if (!userText || aiChatInFlightRef.current) return;
 
     const now = Date.now();
@@ -2051,7 +2052,7 @@ function App(): React.JSX.Element {
       //  Restart detection after timeout
 
     };
-    devWakeWordRef.current = () => keywordCallback('hey_coach_model_28_22012026b');   // DEV ONLY: the button below
+    devWakeWordRef.current = () => keywordCallback('hey_coach_model_28_22012026b');   // the home screen's "Start without the wake word"
 
     const updateVoiceProps = async () => {
       const inst = myInstanceRef.current;
@@ -3781,12 +3782,14 @@ function App(): React.JSX.Element {
                     <Text style={styles.skipNarrationButtonText}>Skip Narration</Text>
                   </TouchableOpacity>
                 )}
-                {__DEV__ && (
+                {/* 2026-12-01: also in release builds: the same path as a heard wake word, for whoever can't say it.
+                    The message is "Say the wake word..." only once the startup narration is over and the wake word listens. */}
+                {message.startsWith('Say the wake word') && (
                   <TouchableOpacity
                     style={styles.skipNarrationButton}
                     activeOpacity={0.7}
                     onPress={() => { void devWakeWordRef.current?.(); }}>
-                    <Text style={styles.skipNarrationButtonText}>Continue without wake word (dev)</Text>
+                    <Text style={styles.skipNarrationButtonText}>Start without the wake word</Text>
                   </TouchableOpacity>
                 )}
               </View>
