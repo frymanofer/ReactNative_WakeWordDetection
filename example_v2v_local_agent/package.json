@@ -16,7 +16,7 @@
     "react": "19.1.1",
     "react-native": "0.82.0",
     "react-native-davoice": "1.0.144",
-    "react-native-davoice-llm": "1.0.21",
+    "react-native-davoice-llm": "1.0.22",
     "react-native-fs": "^2.20.0",
     "react-native-wakeword": "1.1.176",
     "tweetnacl": "1.0.3"
