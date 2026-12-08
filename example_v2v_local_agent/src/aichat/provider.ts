@@ -20,7 +20,7 @@ import { cancel as cancelGeneration, generateStream, loadState, saveState } from
 import RNFS from 'react-native-fs';
 import { downloadPrebuiltState, kvStatePath, stablePromptKey } from '../local_llm/ModelManager';
 import { getTTSLanguage } from '../tts';
-import { getLocalAgent } from '../agent/LocalAgent';
+import { ensureRouterEmbeddings, getLocalAgent } from '../agent/LocalAgent';
 import { clearHeardSpeakers } from '../speaker_verification/currentSpeaker';
 import { getCarState } from '../car/CarState';
 import { setCarUndoResults } from '../car/carTools';
@@ -223,6 +223,8 @@ export class LocalLLMProvider implements LLMProvider {
       });
     }
     await this.chatTemplateSet;
+    // The router's embedding model (25 MB) only for a model that runs with the router (not the fine-tuned agent models).
+    if (model.usesRouter !== false) ensureRouterEmbeddings(agent);
     // the car's results carry their undo only when the agent uses it (an older core would show it to the model)
     setCarUndoResults(model.undo === true);
     // The car's steering-wheel side (core 2026-11-13, Q4; older cores ignore it): "o banco da direita" is the passenger in a left-hand-drive

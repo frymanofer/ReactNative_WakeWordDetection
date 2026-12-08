@@ -68,10 +68,22 @@ function agentSettings(): AgentConfig {
 // The router's sentence-embedding model (all-MiniLM-L6-v2, 25 MB): the agent
 // decides what a turn needs (web search, a calorie tool, neither) by
 // comparing the user's words with example sentences. Downloaded once; until
-// then the router compares words directly.
+// then the router compares words directly. Only a model that runs WITH the
+// router needs it (2026-12-08): the fine-tuned agent models (usesRouter: false)
+// never download it; see ensureRouterEmbeddings, called by the provider.
 const EMBEDDING_MODEL_URL =
   'https://pub-27f94b1602c647ab95a601086cf52820.r2.dev/agent-llm/router/all-MiniLM-L6-v2-Q8_0.gguf';
 const EMBEDDING_MODEL_PATH = `${RNFS.DocumentDirectoryPath}/models/all-MiniLM-L6-v2-Q8_0.gguf`;
+
+const routerEmbeddingsFor = new WeakSet<Agent>();
+
+/** Sets up the router's embedding model for `agent` (downloads it the first time). Call it only for a model that uses the router;
+ * once per agent, in the background (turns work meanwhile with word overlap). */
+export function ensureRouterEmbeddings(agent: Agent): void {
+  if (routerEmbeddingsFor.has(agent)) return;
+  routerEmbeddingsFor.add(agent);
+  void setUpRouterEmbeddings(agent);
+}
 
 async function setUpRouterEmbeddings(agent: Agent): Promise<void> {
   try {
@@ -141,7 +153,6 @@ export function getLocalAgent(): Promise<Agent> {
       throw new Error(`The app does not answer "${request.type}" requests.`);
     },
   }).then((agent) => {
-    void setUpRouterEmbeddings(agent); // in the background: turns work meanwhile
     return agent;
   }).catch((error) => {
     agentPromise = null;

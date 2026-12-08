@@ -433,10 +433,11 @@ function App(): React.JSX.Element {
             setIsPermissionGranted(!!granted);
           } else {
             if (await hasIOSMicPermissions() != true) {
-              await requestIOSMicPermissions(20000);
+              // 0 = wait for the user's answer: a permission prompt never times out (2026-12-08)
+              await requestIOSMicPermissions(0);
             }
             if (await hasIOSSpeechRecognitionPermissions() != true) {
-              requestIOSSpeechRecognitionPermissions(20000)
+              await requestIOSSpeechRecognitionPermissions(0);   // awaited, no timeout: the prompt waits for the user
             }
             // Keep iOS behavior unchanged by Android-first permission gating.
             setIsPermissionGranted(true);

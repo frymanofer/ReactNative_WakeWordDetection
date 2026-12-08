@@ -84,7 +84,8 @@ export async function ensureMicrophonePermission(): Promise<boolean> {
     return granted === PermissionsAndroid.RESULTS.GRANTED;
   }
   if (await hasIOSMicPermissions()) return true;
-  return !!(await requestIOSMicPermissions(20000));
+  // 0 = wait for the user's answer: a permission prompt never times out (2026-12-08)
+  return !!(await requestIOSMicPermissions(0));
 }
 
 export type WakewordDetector = {
